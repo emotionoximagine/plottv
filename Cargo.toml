@@ -1,0 +1,60 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[workspace]
+members = [".", "crates/batterydock-core"]
+resolver = "2"
+
+[package]
+name = "battery-dock"
+version = "1.5.2"
+edition = "2021"
+authors = ["jorjanion"]
+description = "Ultra-lightweight Windows taskbar dock for peripheral battery levels (headphones, mice, keyboards, gamepads, VR) with custom alerts"
+license = "MIT"
+repository = "https://github.com/jorjanion/BatteryDock"
+
+[dependencies]
+batterydock-core = { path = "crates/batterydock-core" }
+eframe = { version = "0.31", default-features = false, features = ["default_fonts", "glow"] }
+egui = "0.31"
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
+directories = "6.0"
+crossbeam-channel = "0.5"
+raw-window-handle = "0.6"
+tray-icon = "0.19"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+dispatch2 = "0.3"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_Threading",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_Security",
+    "Win32_Media_Audio",
+    "Win32_Graphics_Dwm",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Accessibility",
+    "Win32_System_Com",
+    "Win32_Networking_WinHttp",
+] }
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
