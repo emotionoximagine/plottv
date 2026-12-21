@@ -189,3 +189,4 @@ BatteryDock 1.0.0 is our first major milestone release. It brings a redesigned t
 ---
 
 📡 daily picks: [https://194-242-56-10.sslip.io/m/gh](https://194-242-56-10.sslip.io/m/gh)
+- 2026-12-21: maintenance note
